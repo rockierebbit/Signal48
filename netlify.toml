@@ -1,0 +1,3 @@
+# Initial staging; prevent publishing an incomplete site.
+[build]
+  command = "echo 'Initial import not complete' && exit 1"
