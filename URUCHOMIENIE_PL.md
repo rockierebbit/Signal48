@@ -92,3 +92,10 @@ Przed wdrożeniem ustaw `JOIN_ENABLED=false`. Zastąp kod Apps Script i uruchom 
 V18: pole „Link do najlepszego seta” usunięto z formularza i walidacji. SoundCloud jest wymagany tylko dla artystów. Kolumna 19 (Best DJ set) pozostaje ukryta dla kompatybilności z wcześniejszymi danymi i nie otrzymuje nowych wartości.
 
 V18: formularz na stronie głównej bezpośrednio pod filmem, przed rosterem; /join pozostaje dostępne. Press Pack tymczasowo usunięty.
+
+
+## Aktualizacja V19 — dobrowolny newsletter e-mail
+
+Nie twórz nowego skryptu ani arkusza. Zostaw `JOIN_ENABLED=false`. Zastąp kod w istniejącym projekcie Apps Script wersją V19 i uruchom `setupRecruitment`: dopisze 5 kolumn AZ:BD do istniejących 51, bez przenoszenia danych. Ustaw `PRIVACY_VERSION=2026-12-v2` w Script properties i `JOIN_PRIVACY_VERSION=2026-12-v2` w Netlify; zatwierdź i uzupełnij obie klauzule RODO o odrębny cel marketingu e-mailowego, podstawę zgody, okres retencji oraz wycofanie zgody. W Apps Script wybierz Wdróż → Zarządzaj wdrożeniami → Edytuj → Nowa wersja → Wdróż. URL `/exec` i sekret nie powinny się zmienić.
+
+Przed otwarciem formularza wykonaj test zarówno z odznaczoną, jak i zaznaczoną opcjonalną zgodą. Do komunikacji marketingowej kwalifikują się wyłącznie rekordy z `Marketing email consent=YES` i pustym `Marketing withdrawn at`. Przy rezygnacji wpisz datę wycofania we wszystkich aktywnych rekordach tego adresu i usuń go z aktywnych list wysyłkowych; każda wiadomość marketingowa musi umożliwiać łatwą rezygnację. Nie wysyłaj newslettera na podstawie samego zgłoszenia. Przed usuwaniem dokumentacji rekrutacji rozdziel niezbędny minimalny rejestr zgód newsletterowych od pełnych danych kandydatów zgodnie z przyjętą polityką retencji. Ta wersja rejestruje zgody, ale nie prowadzi samodzielnie kampanii ani nie ma automatycznego wypisu.

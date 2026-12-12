@@ -32,6 +32,7 @@ export function normalize(raw){
  if(d.otherLinks&&!d.otherLinks.split(/\s+/).every(validURL))errors.push('otherLinks');
  if(!engagement.some(x=>x[0]===d.engagement))errors.push('engagement');if(!hours.some(x=>x[0]===d.hours))errors.push('hours');
  d.lang=raw.lang==='en'?'en':'pl';d.privacyAccepted=raw.privacyAccepted===true;if(!d.privacyAccepted)errors.push('privacyAccepted');d.privacyVersion=str(raw.privacyVersion,100);
+ d.marketingEmailConsent=raw.marketingEmailConsent===true;
  d.requestId=str(raw.requestId,40);if(!/^[a-f0-9-]{36}$/i.test(d.requestId))errors.push('requestId');
  for(const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','referrer'])d[k]=str(raw[k],300).slice(0,300);
  return {data:d,errors:[...new Set(errors)]};

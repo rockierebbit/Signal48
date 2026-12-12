@@ -12,3 +12,5 @@ Do not deploy credentials. `JOIN_ENABLED` is off by default. Complete Google and
 V18: pole „Link do najlepszego seta” usunięto z formularza i walidacji. SoundCloud jest wymagany tylko dla artystów. Kolumna 19 (Best DJ set) pozostaje ukryta dla kompatybilności z wcześniejszymi danymi i nie otrzymuje nowych wartości.
 
 V18: formularz na stronie głównej bezpośrednio pod filmem, przed rosterem; /join pozostaje dostępne. Press Pack tymczasowo usunięty.
+
+V19: dobrowolna zgoda marketingowa na e-mail, osobny zapis zgody/tekstu/daty/wersji i daty wycofania w Applications (kolumny AZ:BD). Przed uruchomieniem zaktualizuj istniejący Apps Script i uruchom setupRecruitment, następnie zaktualizuj istniejące wdrożenie Web app. Ustaw zgodną wersję klauzuli 2026-12-v2 w Netlify i Script properties. Wysyłaj marketing tylko do aktualnych, niewycofanych zgód; newsletter nie jest automatycznie wysyłany.
