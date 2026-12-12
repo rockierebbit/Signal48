@@ -14,3 +14,8 @@ V18: pole „Link do najlepszego seta” usunięto z formularza i walidacji. Sou
 V18: formularz na stronie głównej bezpośrednio pod filmem, przed rosterem; /join pozostaje dostępne. Press Pack tymczasowo usunięty.
 
 V19: dobrowolna zgoda marketingowa na e-mail, osobny zapis zgody/tekstu/daty/wersji i daty wycofania w Applications (kolumny AZ:BD). Przed uruchomieniem zaktualizuj istniejący Apps Script i uruchom setupRecruitment, następnie zaktualizuj istniejące wdrożenie Web app. Ustaw zgodną wersję klauzuli 2026-12-v2 w Netlify i Script properties. Wysyłaj marketing tylko do aktualnych, niewycofanych zgód; newsletter nie jest automatycznie wysyłany.
+
+
+## V21 – poprawka limitu 4 KB AWS Lambda
+
+Klauzule PL/EN w wersji 2026-12-v2 znajdują się w `netlify/privacy.mjs`, a nie w zmiennych środowiskowych. Usuń całkowicie `JOIN_PRIVACY_PL` i `JOIN_PRIVACY_EN` z Netlify; ich dalsza obecność może blokować deploy nawet gdy kod ich nie odczytuje. Pozostaw `JOIN_SCRIPT_URL`, `JOIN_SHARED_SECRET`, `JOIN_PRIVACY_VERSION=2026-12-v2` oraz `JOIN_ENABLED=false` do zakończenia konfiguracji. Wersja klauzuli w kodzie musi być identyczna z wersją Netlify i Apps Script. Zmiana treści wymaga aktualizacji pliku i wersji. Ta poprawka nie wymaga ponownego wklejania kodu Apps Script. Przed publicznym naborem sprawdź dostawców danych, działającą pocztę i przeprowadź testy obu wariantów zgody marketingowej.

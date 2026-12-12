@@ -1,12 +1,13 @@
 import {createHmac} from 'node:crypto';
 import {normalize} from '../../public/join/schema.js';
+import {PRIVACY_VERSION, PRIVACY_NOTICE} from '../privacy.mjs';
 const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
 const json=(statusCode,body)=>({statusCode,headers,body:JSON.stringify(body)});
 export function configuration(env=process.env){
- const privacy={pl:env.JOIN_PRIVACY_PL||'',en:env.JOIN_PRIVACY_EN||''},version=env.JOIN_PRIVACY_VERSION||'';
+ const privacy=PRIVACY_NOTICE,version=env.JOIN_PRIVACY_VERSION||'';
  const goodPolicy=p=>p.length>=150&&!/\[.*?\]|\bTODO\b|UZUPEŁNIJ|REPLACE ME/i.test(p);
  const url=env.JOIN_SCRIPT_URL||'',secret=env.JOIN_SHARED_SECRET||'';
- const configured=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)&&secret.length>=32&&goodPolicy(privacy.pl)&&goodPolicy(privacy.en)&&/^[\w.-]{1,100}$/.test(version);
+ const configured=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)&&secret.length>=32&&goodPolicy(privacy.pl)&&goodPolicy(privacy.en)&&version===PRIVACY_VERSION;
  return {enabled:env.JOIN_ENABLED==='true'&&configured,privacy:configured?privacy:{pl:'',en:''},version:configured?version:'',url,secret};
 }
 export function makeHandler({env=process.env,fetcher=globalThis.fetch}={}){return async event=>{
