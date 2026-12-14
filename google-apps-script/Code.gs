@@ -49,6 +49,8 @@ function doPost(e){
  let lock=LockService.getScriptLock();if(!lock.tryLock(7000))return out_({ok:false,code:'BUSY'});let id,duplicate=false;
  try{
   const ss=SpreadsheetApp.openById(p.getProperty('SHEET_ID')),sh=ss.getSheetByName('Applications'),last=sh.getLastRow();
+  // Fail closed rather than writing into shifted or renamed columns.
+  const actualHeaders=sh.getRange(1,1,1,HEADERS.length).getValues()[0];if(actualHeaders.join('|')!==HEADERS.join('|')){console.error('Recruitment header schema changed; write blocked');return out_({ok:false,code:'WRITE_FAILED'});}
   if(last>1){let found=sh.getRange(2,41,last-1,1).createTextFinder(d.requestId).matchEntireCell(true).findNext();if(found){const existing=sh.getRange(found.getRow(),1,1,13).getValues()[0];if(String(existing[12]).toLowerCase()===d.email.toLowerCase()){const recorded=sh.getRange(found.getRow(),52,1,1).getValues()[0][0];if(recorded!==(marketing?'YES':'NO'))return out_({ok:false,code:'INVALID'});id=existing[0];duplicate=true}else return out_({ok:false,code:'INVALID'})}}
   if(!duplicate){const day=Utilities.formatDate(new Date(),'Europe/Warsaw','yyyy-MM-dd'),hour=Utilities.formatDate(new Date(),'Europe/Warsaw','yyyy-MM-dd-HH');let state;try{state=JSON.parse(p.getProperty('RATE_STATE')||'{}')}catch(_){state={}}if(state.day!==day)state={day,total:0,emails:{},hour,ips:{}};if(state.hour!==hour){state.hour=hour;state.ips={}}
    const eh=emailHash_(d.email,secret),ih=req.ipHash;if(state.total>=60||(state.emails[eh]||0)>=3||(state.ips[ih]||0)>=8)return out_({ok:false,code:'RATE_LIMIT'});
