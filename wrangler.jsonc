@@ -6,6 +6,7 @@
   ],
   "main": "cloudflare/worker.mjs",
   "workers_dev": true,
+  "keep_vars": true,
   "preview_urls": false,
   "assets": {
     "directory": "./public",
