@@ -1,0 +1,56 @@
+/* SIGNAL 48 — Brandbook V2. Brand colors, local licensed fonts, shared by both pages. */
+@font-face{font-family:"DM Sans";src:url("/assets/fonts/dm-sans-regular.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("/assets/fonts/dm-sans-bold.woff") format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"Montserrat";src:url("/assets/fonts/montserrat-bold.woff") format("woff");font-weight:700 900;font-display:swap}
+:root{--bg:#080809;--panel:#161214;--white:#F7F7F7;--muted:#9A9194;--line:#3A3536;--burgundy:#850C36;--deep:#7A1530;--rose:#E9B5BD;--ivory:#F1EBE0;--mono:"DM Sans",Arial,sans-serif}
+body{background:var(--bg);color:var(--white);font-family:"DM Sans",Arial,sans-serif}
+h1,h2,h3{font-family:"Montserrat","DM Sans",Arial,sans-serif;font-weight:700}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline-color:var(--rose)}
+header{background:#080809f5;border-bottom-color:var(--line)}
+.eyebrow{color:var(--rose)}
+.btn:not(.secondary),.set-link:not(.inactive){background:var(--burgundy);border:1px solid var(--burgundy);color:var(--white);font-weight:700}
+.btn:not(.secondary):hover,.set-link:not(.inactive):hover{background:var(--deep);border-color:var(--rose);color:var(--white);opacity:1}
+.btn.secondary{background:transparent;border-color:var(--rose);color:var(--ivory)}
+.btn.secondary:hover{background:#850c3622;opacity:1}
+.lang,.nav button{border-color:var(--line);color:var(--ivory)}
+.lang:hover,.nav button:hover{border-color:var(--rose)}
+.site-home .nav-links a:hover,.site-home .nav-links .nav-book{color:var(--rose)}
+.site-home .nav-links .nav-book{border-bottom-color:var(--rose)}
+.site-home .hero{background:radial-gradient(ellipse at 86% 30%,#850c3638 0%,transparent 53%),linear-gradient(130deg,transparent 58%,#850c361b 58%,#850c361b 70%,transparent 70%),repeating-linear-gradient(90deg,transparent 0,transparent 79px,#e9b5bd08 79px,#e9b5bd08 80px);border-bottom-color:var(--deep)}
+.site-home .hero h1{letter-spacing:-.07em}
+.site-home .hero .sub{color:var(--rose)}
+.site-home .hero .intro{color:var(--ivory)}
+.site-home .mark-frame{border-color:var(--deep)}
+.site-home .portrait{background:#161214}
+.site-home .portrait.missing{background:repeating-linear-gradient(135deg,#161214 0,#161214 24px,#3a3536 24px,#3a3536 25px)}
+.site-home .portrait .num{background:#080809cc;color:var(--ivory)}
+.site-home .artist:hover{border-color:var(--deep)}
+.site-home .artist[open]{border-color:#3a3536}
+.site-home .genre,.site-home .artist-summary .chevron{color:var(--rose)}
+.site-home .bio{color:#c4bcbf}
+.site-home .artist-links a,.site-home .social a{border-color:var(--line);color:var(--ivory)}
+.site-home .artist-links a:hover,.site-home .social a:hover{background:#850c361c;border-color:var(--rose);color:var(--rose)}
+.site-home .offer div{border-top-color:var(--deep)}
+.site-home .video-frame{background:repeating-linear-gradient(130deg,#161214 0,#161214 40px,#3a3536 40px,#3a3536 41px)}
+.site-home .booking-email{border-bottom-color:var(--rose);color:var(--ivory)}
+.site-home .booking-email:hover{color:var(--rose)}
+.site-home #booking{background:linear-gradient(125deg,#161214 0%,#080809 75%);border-bottom-color:var(--deep)}
+.site-home .footer-join{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);padding-block:8px;white-space:nowrap;scroll-margin-top:100px}
+.site-home .footer-join:hover{color:var(--rose)}
+.site-join .intro h1 span{color:var(--rose)}
+.site-join .intro h1{letter-spacing:-.07em}
+.site-join .lead,.site-join .success p{color:var(--ivory)}
+.site-join ol li.active{color:var(--rose)}
+.site-join ol li.done{color:var(--ivory)}
+.site-join progress,.site-join progress::-webkit-progress-bar{background:var(--line)}
+.site-join progress::-webkit-progress-value{background:var(--burgundy)}
+.site-join progress::-moz-progress-bar{background:var(--burgundy)}
+.site-join .notice{background:#22151b;border-left-color:var(--rose);color:var(--ivory)}
+.site-join input:not([type=checkbox]):not([type=radio]),.site-join textarea{background:var(--bg);border-color:#65575b;color:var(--white)}
+.site-join .choice{background:var(--bg)}
+.site-join .choice:has(input:checked){background:#850c361f;border-color:var(--rose)}
+.site-join .choice input{accent-color:var(--burgundy)}
+.site-join .consent{background:transparent}
+.site-join .home:hover,.site-join footer a:hover{color:var(--rose)}
+@media(max-width:600px){.site-home .hero h1{font-size:clamp(43px,11vw,60px)}.site-home .footer{align-items:flex-start}.site-home .footer-join{padding-block:6px}}
+@media(max-width:380px){.site-join .intro h1{font-size:clamp(41px,13vw,54px)}}
