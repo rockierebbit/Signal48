@@ -1,3 +1,4 @@
+import {publicEvents} from './events.mjs';
 import {makeHandler} from '../netlify/functions/recruitment.mjs';
 
 const MAX_BODY_BYTES = 48000;
@@ -28,6 +29,7 @@ export function createWorker(fetcher=globalThis.fetch) {
   return {
     async fetch(request, env) {
       const path = new URL(request.url).pathname;
+      if (path === '/api/events') return publicEvents(request,env.EVENTS_DB);
       if (path !== '/api/recruitment') return env.ASSETS.fetch(request);
       const headers = Object.fromEntries(request.headers.entries());
       // Cloudflare supplies the connection address; never trust a Netlify header supplied by a client.

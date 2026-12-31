@@ -12,7 +12,15 @@
     "directory": "./public",
     "binding": "ASSETS",
     "run_worker_first": [
-      "/api/recruitment"
+      "/api/recruitment",
+      "/api/events"
     ]
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "EVENTS_DB",
+      "database_name": "signal48-baza",
+      "database_id": "1307e525-efdc-487c-b0e9-e1964c1567ac"
+    }
+  ]
 }
